@@ -19,7 +19,7 @@ router = APIRouter(
     tags=["Products"]#Tags organize endpoints into groups in Swagger UI.
 )
 
-
+#response_model tell what Structure the Outgoing Response Should Follow
 # GET: Retrieve all products
 @router.get("/", response_model=list[ProductResponse])
 def get_products(db: Session = Depends(get_db)):
@@ -175,3 +175,7 @@ def delete_product(
 #main: Python Module
 # app : FastAPi Instatance inside main.py
 # -- reolad Restarts The Server When Development File Changes
+
+# FASTAPI is a Framework and Uvicorn is a ASGI Server
+# FastAPi defines The Endpoints and Uvicorn Runs The Application
+# Fast APi Provides Routing while Uvicorn Communicate swith The Application

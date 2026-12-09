@@ -2,7 +2,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers.products import router as product_router
+from app.routers.products import router as Router
 
 
 # Create FastAPI application
@@ -27,7 +27,7 @@ app.add_middleware(
 
 
 # Register product routes
-app.include_router(product_router)
+app.include_router(Router)
 
 
 @app.get("/")

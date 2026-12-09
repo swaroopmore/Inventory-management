@@ -1,4 +1,11 @@
+#This Module Focuses ON INput Data Validation
+# data Validation Means Checking Whether The Incomming Data Follows Specific Structure , Data Types And Rules
+#Pydantic Is a PythonLibrary USed For Data Validation and Data Parsing
 
+# IN FAstAPi Projects we Use Pydantic Models as Schemas
+
+#BaseModel is a Class Which Must Be Inherited
+# Field() Is Used For additional Validation rules and Metadata For Individual Fields
 from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
