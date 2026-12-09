@@ -15,8 +15,8 @@ from app.schemas.product import (
 
 
 router = APIRouter(
-    prefix="/products",
-    tags=["Products"]
+    prefix="/products",#This adds a common URL prefix to every endpoint registered on this router.
+    tags=["Products"]#Tags organize endpoints into groups in Swagger UI.
 )
 
 
@@ -63,7 +63,8 @@ def create_product(
         price=product_data.price,
         quantity=product_data.quantity
     )
-# In this Step SQLAlchemy Communicates With The DataBase
+# In this Step SQLAlchemy Communicates With The DataBase.
+# It Is Done Using Object Relational Mapping 
     try:
         db.add(new_product)
         db.commit()
@@ -167,3 +168,10 @@ def delete_product(
     except Exception:
         db.rollback()
         raise
+# A serevr is an Software That Listens for Incoming requests and send responses
+# ASGI Asynchronous Server Gateway Interface
+# ASGI Allows Pyhton Web Servers to Communicate with Python Web Applications
+#Uvicorn Starts The ASGI Server
+#main: Python Module
+# app : FastAPi Instatance inside main.py
+# -- reolad Restarts The Server When Development File Changes
