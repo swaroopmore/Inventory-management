@@ -141,7 +141,7 @@ def update_product(
         return product
 
     except Exception:
-        db.rollback()
+        db.rollback()# Cancels the current uncommitted transaction and returns the Session to a usable state
         raise
 
 
@@ -185,3 +185,5 @@ def delete_product(
 
 
 #Flush() #Sending Pending Changes from the Session to the Database without Commiting The Transaction
+
+#One important detail: after a successful commit, a later rollback cannot undo that already committed transaction. You would need a new transaction to reverse the change.
