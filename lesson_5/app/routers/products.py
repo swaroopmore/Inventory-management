@@ -24,9 +24,10 @@ router = APIRouter(
 @router.get("/", response_model=list[ProductResponse])
 def get_products(db: Session = Depends(get_db)):
 
-    statement = select(Product)
+    statement = select(Product)#Build a SQLAlchemy Select Statement that Requests Product Objects
 
-    products = db.scalars(statement).all()
+    products = db.scalars(statement).all()#Executes The statement and Selects The First Selected Element From Each Result Row
+    #all() : Retrives All Remaining Result into Python List
 
     return products
 
@@ -67,9 +68,9 @@ def create_product(
 # It Is Done Using Object Relational Mapping 
     try:
         db.add(new_product)
-        db.commit()
-        db.refresh(new_product)
-
+        db.commit()#Commits the current database transaction.
+        db.refresh(new_product)#This Reloads The Object From DataBAse
+#The actual database change occurs when the transaction is flushed and committed.
         return new_product
 
     except Exception:
@@ -99,7 +100,9 @@ def replace_product(
         product.quantity = product_data.quantity
 
         db.commit()
-        db.refresh(product)
+        db.refresh(product)#This Reloads The Object From the Database
+        # Because Mysql may Have generated values Such as the Auto-increment ID
+
 
         return product
 
@@ -179,3 +182,6 @@ def delete_product(
 # FASTAPI is a Framework and Uvicorn is a ASGI Server
 # FastAPi defines The Endpoints and Uvicorn Runs The Application
 # Fast APi Provides Routing while Uvicorn Communicate swith The Application
+
+
+#Flush() #Sending Pending Changes from the Session to the Database without Commiting The Transaction
