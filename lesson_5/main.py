@@ -1,10 +1,19 @@
+import logging
 
-from fastapi import FastAPI,Request
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers.products import router as Router
+from app.logging_config import setup_logging
+from app.routers.products import router as product_router
 
-import time
+
+# Initialize logging configuration
+setup_logging()
+
+# Create application logger
+logger = logging.getLogger("app.main")
+
+logger.info("Logging configuration initialized")
 
 
 # Create FastAPI application
@@ -15,45 +24,25 @@ app = FastAPI(
 )
 
 
-@app.middleware("http")#Registers an HTTP middleware function.
-async def process_request(request: Request, call_next):
-# request contains the incoming HTTP request.
-# call_next passes control to the next middleware or application handling stage.
-   
-    start_time = time.time()#Records the time before the request is processed.
-
-    response = await call_next(request)# It passes the request onward and waits for the downstream processing to produce a response
-
-    end_time = time.time()# Records the time after downstream request processing.
-
-    execution_time = end_time - start_time
-
-    print("Request URL:", request.url)
-    print("Execution Time:", execution_time)
-
-    return response
-
-# CORS configuration
+# Configure CORS
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://127.0.0.1:5500",# both These origins Refer to the Same origin ie your Local Computer
+        "http://127.0.0.1:5500",
         "http://localhost:5500"
     ],
-    allow_credentials=True,#Credentials Include Cookies, Http Authentication Credentials
-    allow_methods=["*"],# Specifies Which Http Methods are Permitted for Cross-Origin Request
-    allow_headers=["*"] #Specifies Which Request Headers are allowded
-
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
 )
 
 
-# Register product routes
-app.include_router(Router)
+# Register product router
+app.include_router(product_router)
 
 
 @app.get("/")
 def home():
-
     return {
         "message": "Product Management API is running!"
     }
